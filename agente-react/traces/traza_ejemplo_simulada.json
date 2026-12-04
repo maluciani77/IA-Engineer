@@ -1,0 +1,103 @@
+{
+  "generada": "2026-12-04T17:29:33",
+  "thread_id": "sesion-demo-1",
+  "recursion_limit": 10,
+  "mensajes_guardados_en_sqlite": 12,
+  "nota": "Traza generada con un modelo SIMULADO (respuestas guionadas) para mostrar el ciclo ReAct sin gastar API. Las herramientas, el grafo y SQLite son reales. Correr `python main.py` con una API key genera traces/traza.json con el LLM real.",
+  "turnos": [
+    {
+      "usuario": "¿Cuántos pedidos tuvo Ana Gómez y cuál fue el total?",
+      "llamadas_a_herramientas": 3,
+      "pasos": [
+        {
+          "nodo": "agente",
+          "tipo": "decision",
+          "tool_calls": [
+            {
+              "herramienta": "buscar_pedidos",
+              "args": {
+                "cliente_id": 202
+              }
+            }
+          ]
+        },
+        {
+          "nodo": "tools",
+          "tipo": "observacion",
+          "herramienta": "buscar_pedidos",
+          "resultado": "{\"error\": \"El cliente_id 202 no existe. Verificá el ID con buscar_cliente o pedile el dato al usuario.\"}"
+        },
+        {
+          "nodo": "agente",
+          "tipo": "decision",
+          "tool_calls": [
+            {
+              "herramienta": "buscar_cliente",
+              "args": {
+                "nombre": "Ana Gómez"
+              }
+            }
+          ]
+        },
+        {
+          "nodo": "tools",
+          "tipo": "observacion",
+          "herramienta": "buscar_cliente",
+          "resultado": "{\"coincidencias\": [{\"cliente_id\": 102, \"nombre\": \"Ana Gómez\"}]}"
+        },
+        {
+          "nodo": "agente",
+          "tipo": "decision",
+          "tool_calls": [
+            {
+              "herramienta": "buscar_pedidos",
+              "args": {
+                "cliente_id": 102
+              }
+            }
+          ]
+        },
+        {
+          "nodo": "tools",
+          "tipo": "observacion",
+          "herramienta": "buscar_pedidos",
+          "resultado": "{\"cliente_id\": 102, \"pedidos\": 3, \"total\": 14500, \"lista\": [{\"pedido_id\": 5010, \"fecha\": \"2026-08-02\", \"monto\": 4000}, {\"pedido_id\": 5023, \"fecha\": \"2026-10-11\", \"monto\": 6500}, {\"pedido_id\": 5047, \"fecha\": \"2026-11-28\", \"monto\": 4000}]}"
+        },
+        {
+          "nodo": "agente",
+          "tipo": "respuesta",
+          "contenido": "Ana Gómez (cliente 102) tuvo 3 pedidos por un total de $14.500."
+        }
+      ]
+    },
+    {
+      "usuario": "¿Y el último? ¿Qué tenía y ya llegó?",
+      "llamadas_a_herramientas": 1,
+      "pasos": [
+        {
+          "nodo": "agente",
+          "tipo": "decision",
+          "tool_calls": [
+            {
+              "herramienta": "detalle_pedido",
+              "args": {
+                "pedido_id": 5047
+              }
+            }
+          ]
+        },
+        {
+          "nodo": "tools",
+          "tipo": "observacion",
+          "herramienta": "detalle_pedido",
+          "resultado": "{\"pedido_id\": 5047, \"items\": [\"Mouse inalámbrico\", \"Auriculares\"], \"estado\": \"en camino\"}"
+        },
+        {
+          "nodo": "agente",
+          "tipo": "respuesta",
+          "contenido": "El último pedido de Ana Gómez es el 5047 (28/11/2026, $4.000): un mouse inalámbrico y auriculares. Todavía no llegó: está en camino."
+        }
+      ]
+    }
+  ]
+}
