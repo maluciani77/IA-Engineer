@@ -1,0 +1,22 @@
+[
+  {
+    "pregunta": "¿Cómo limito cuántas llamadas concurrentes hago a una API para no superar el rate limit?",
+    "documento_id_esperado": "asyncio"
+  },
+  {
+    "pregunta": "¿Qué tipo uso para que una API key no aparezca en los logs al imprimir el modelo?",
+    "documento_id_esperado": "pydantic"
+  },
+  {
+    "pregunta": "¿Cómo reinstalo exactamente las mismas versiones de las librerías en otra computadora?",
+    "documento_id_esperado": "venv"
+  },
+  {
+    "pregunta": "¿Por qué no se muestran mis mensajes de nivel INFO?",
+    "documento_id_esperado": "logging"
+  },
+  {
+    "pregunta": "¿Para qué sirve la sentencia type que agregó Python 3.12?",
+    "documento_id_esperado": "typing"
+  }
+]
